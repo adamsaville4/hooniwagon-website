@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hooniwagon — 2023 Ford Focus ST Estate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syncopate:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ─── RESET & TOKENS ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:    #000000;
+      --bg:       #080808;
+      --bg2:      #0d0d0d;
+      --bg3:      #111111;
+      --bg4:      #161616;
+      --border:   rgba(255,255,255,0.07);
+      --red:      #c8102e;
+      --red-glow: rgba(200,16,46,0.3);
+      --amber:    #f0a500;
+      --green:    #00e87a;
+      --white:    #ffffff;
+      --grey:     #999999;
+      --grey-dim: #555555;
+
+      --font-display: 'Syncopate', sans-serif;
+      --font-mono:    'Space Mono', monospace;
+      --font-body:    'Inter', system-ui, sans-serif;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    ::selection { background: var(--red); color: #fff; }
+
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--red); }
+
+    img { display: block; max-width: 100%; }
+
+    /* ─── NOISE OVERLAY ──────────────────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.025;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ─── NAV ────────────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2.5rem;
+      transition: background 0.4s, backdrop-filter 0.4s;
+    }
+
+    nav.scrolled {
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      color: var(--red);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--grey);
+      text-decoration: none;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -4px;
+      width: 0; height: 1px;
+      background: var(--red);
+      transition: width 0.3s var(--ease-out);
+    }
+
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ─── HERO ───────────────────────────────────────────────────────── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      background: #050505 url('car.jpg') center center / cover no-repeat;
+      transform: scale(1.05);
+      animation: heroZoom 12s var(--ease-in-out) forwards;
+    }
+
+    @keyframes heroZoom {
+      from { transform: scale(1.08); }
+      to   { transform: scale(1.0); }
+    }
+
+    /* Multi-layer gradient: keep car visible on right, darken left + bottom */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.5) 45%, rgba(0,0,0,0.1) 100%),
+        linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 40%, transparent 70%);
+    }
+
+    /* Red edge light */
+    .hero-edge {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, transparent, var(--red) 30%, var(--red) 70%, transparent);
+      box-shadow: 0 0 30px var(--red), 0 0 60px var(--red-glow);
+    }
+
+    /* Scanlines */
+    .hero-scan {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg, transparent, transparent 3px,
+        rgba(0,0,0,0.08) 3px, rgba(0,0,0,0.08) 4px
+      );
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 2.5rem 4rem;
+      max-width: 800px;
+    }
+
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      animation: slideUp 0.8s 0.4s var(--ease-out) forwards;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hero-kicker::before {
+      content: '';
+      display: inline-block;
+      width: 32px;
+      height: 1px;
+      background: var(--red);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 9vw, 8.5rem);
+      font-weight: 700;
+      line-height: 0.88;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: slideUp 0.9s 0.6s var(--ease-out) forwards;
+    }
+
+    .hero-title .line1 { display: block; color: var(--white); }
+    .hero-title .line2 {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(255,255,255,0.25);
+      letter-spacing: 0.02em;
+    }
+
+    .hero-meta {
+      margin-top: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: slideUp 0.8s 0.9s var(--ease-out) forwards;
+    }
+
+    .hero-stat {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-val {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-top: 0.3rem;
+    }
+
+    .hero-divider {
+      width: 1px;
+      height: 40px;
+      background: var(--border);
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: var(--grey);
+      line-height: 1.8;
+      opacity: 0;
+      animation: slideUp 0.8s 1.1s var(--ease-out) forwards;
+      margin-top: 1.5rem;
+      max-width: 400px;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      right: 2.5rem;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeIn 1s 1.5s forwards;
+    }
+
+    .scroll-label {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--grey-dim);
+      writing-mode: vertical-rl;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--grey-dim), transparent);
+      animation: scrollPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%   { opacity: 1; transform: scaleY(1); transform-origin: top; }
+      100% { opacity: 0; transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ─── SECTION SHARED ─────────────────────────────────────────────── */
+    section { padding: 7rem 2.5rem; }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 20px; height: 1px;
+      background: var(--red);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      line-height: 0.95;
+      margin-bottom: 3.5rem;
+    }
+
+    /* ─── BENTO SPECS ────────────────────────────────────────────────── */
+    #specs { background: var(--bg); }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .bento-cell {
+      background: var(--bg2);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+      cursor: default;
+    }
+
+    .bento-cell:hover { background: var(--bg3); }
+
+    /* Red top border on hover */
+    .bento-cell::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--red);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s var(--ease-out);
+    }
+
+    .bento-cell:hover::before { transform: scaleX(1); }
+
+    /* Grid positions */
+    .bc-engine   { grid-column: span 5; grid-row: span 2; }
+    .bc-power    { grid-column: span 4; }
+    .bc-tune     { grid-column: span 3; }
+    .bc-intake   { grid-column: span 3; }
+    .bc-ic       { grid-column: span 4; }
+    .bc-tyres    { grid-column: span 5; }
+    .bc-gear     { grid-column: span 4; }
+    .bc-body     { grid-column: span 3; }
+
+    .bento-label {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--grey-dim);
+      margin-bottom: 1rem;
+    }
+
+    .bento-value {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .bento-value.large {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .bento-sub {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--grey);
+      margin-top: 0.5rem;
+      line-height: 1.6;
+    }
+
+    .bento-accent { color: var(--red); }
+
+    /* Big number cells */
+    .bc-power .bento-value {
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      color: var(--red);
+      text-shadow: 0 0 60px var(--red-glow);
+    }
+
+    /* Engine cell — tall */
+    .bc-engine {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .engine-diagram {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 1.5rem 0;
+    }
+
+    /* ─── CAR PHOTO SECTION ───────────────────────────────────────────── */
+    #photo-section {
+      padding: 0;
+      position: relative;
+      height: 60vh;
+      min-height: 400px;
+      overflow: hidden;
+    }
+
+    .photo-full {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      transform: scale(1);
+      transition: transform 8s var(--ease-out);
+    }
+
+    #photo-section:hover .photo-full {
+      transform: scale(1.02);
+    }
+
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(0,0,0,0.7) 0%, transparent 50%, rgba(0,0,0,0.7) 100%),
+                  linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, transparent 30%, transparent 70%, rgba(0,0,0,0.7) 100%);
+    }
+
+    .photo-caption {
+      position: absolute;
+      bottom: 2.5rem;
+      right: 2.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .photo-badge {
+      position: absolute;
+      top: 2.5rem;
+      left: 2.5rem;
+      background: rgba(0,0,0,0.7);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      padding: 0.6rem 1rem;
+    }
+
+    .photo-badge-text {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--grey);
+    }
+
+    .photo-badge-text span { color: var(--red); }
+
+    /* ─── TIMELINE ───────────────────────────────────────────────────── */
+    #timeline { background: var(--black); }
+
+    .timeline-track {
+      position: relative;
+    }
+
+    .timeline-track::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--red) 8%, var(--red) 92%, transparent);
+      opacity: 0.3;
+    }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 0 2rem;
+      margin-bottom: 0;
+      padding: 2.5rem 0 2.5rem 2rem;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+    }
+
+    .tl-item.visible { opacity: 1; transform: translateY(0); }
+
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -1px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--bg2);
+      border: 1px solid var(--grey-dim);
+    }
+
+    .tl-item.fitted::before {
+      background: var(--red);
+      border-color: var(--red);
+      box-shadow: 0 0 12px var(--red-glow);
+    }
+
+    .tl-year {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--grey-dim);
+      letter-spacing: 0.1em;
+      padding-top: 0.15rem;
+      line-height: 1.4;
+    }
+
+    .tl-content {}
+
+    .tl-header {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tl-name {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--white);
+    }
+
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.12em;
+      padding: 0.2rem 0.6rem;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .badge-fitted {
+      background: rgba(200,16,46,0.12);
+      color: var(--red);
+      border: 1px solid rgba(200,16,46,0.25);
+    }
+
+    .badge-planned {
+      background: rgba(240,165,0,0.08);
+      color: var(--amber);
+      border: 1px solid rgba(240,165,0,0.2);
+    }
+
+    .badge-to-try {
+      background: rgba(240,165,0,0.12);
+      color: var(--amber);
+      border: 1px solid rgba(240,165,0,0.35);
+    }
+
+    .tl-desc {
+      font-size: 0.85rem;
+      color: var(--grey);
+      line-height: 1.65;
+      max-width: 640px;
+    }
+
+    /* ─── TELEMETRY ──────────────────────────────────────────────────── */
+    #telemetry { background: var(--bg); }
+
+    .telem-header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 3.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .live-indicator {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+
+    .live-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: livePulse 1.4s ease-in-out infinite;
+    }
+
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 6px var(--green); }
+      50% { opacity: 0.5; box-shadow: none; }
+    }
+
+    .telem-row {
+      display: grid;
+      gap: 1px;
+      background: var(--border);
+      margin-bottom: 1px;
+    }
+
+    .telem-row-top    { grid-template-columns: repeat(4, 1fr); }
+    .telem-row-bottom { grid-template-columns: repeat(3, 1fr); }
+
+    @media (max-width: 900px) {
+      .telem-row-top    { grid-template-columns: repeat(2, 1fr); }
+      .telem-row-bottom { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 540px) {
+      .telem-row-top    { grid-template-columns: 1fr; }
+      .telem-row-bottom { grid-template-columns: 1fr; }
+    }
+
+    .boost-card { padding-bottom: 1.5rem; }
+
+    .boost-gauge-wrap {
+      margin: 0.75rem 0 0.25rem;
+      width: 100%;
+    }
+
+    .boost-gauge-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .gauge-card {
+      background: var(--bg2);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+
+    .gauge-card:hover { background: var(--bg3); }
+
+    /* Glowing top border */
+    .gauge-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: var(--red);
+      box-shadow: 0 0 12px var(--red);
+    }
+
+    .gauge-card.green-card::after {
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+    }
+
+    .g-channel {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--grey-dim);
+      margin-bottom: 1.2rem;
+    }
+
+    .g-val {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--amber);
+    }
+
+    .g-val.g-green { color: var(--green); text-shadow: 0 0 30px rgba(0,232,122,0.3); }
+    .g-val.g-red   { color: var(--red);   text-shadow: 0 0 30px var(--red-glow); }
+
+    .g-unit {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--grey-dim);
+      margin-top: 0.4rem;
+      letter-spacing: 0.1em;
+    }
+
+    .g-secondary {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      color: var(--grey-dim);
+      margin-top: 0.25rem;
+      letter-spacing: 0.08em;
+      opacity: 0.7;
+    }
+
+    .g-bar-wrap {
+      margin-top: 1.5rem;
+      height: 2px;
+      background: rgba(255,255,255,0.06);
+      overflow: hidden;
+    }
+
+    .g-bar {
+      height: 100%;
+      width: 0;
+      transition: width 2s var(--ease-out);
+    }
+
+    .g-bar-amber { background: var(--amber); box-shadow: 4px 0 12px rgba(240,165,0,0.4); }
+    .g-bar-green { background: var(--green); box-shadow: 4px 0 12px rgba(0,232,122,0.4); }
+    .g-bar-red   { background: var(--red);   box-shadow: 4px 0 12px var(--red-glow); }
+
+    .telem-note {
+      background: var(--bg2);
+      border-left: 2px solid var(--amber);
+      padding: 1.5rem 2rem;
+    }
+
+    .note-head {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.6rem;
+    }
+
+    .note-body {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--grey);
+      line-height: 1.8;
+      max-width: 750px;
+    }
+
+    /* ─── PHILOSOPHY ─────────────────────────────────────────────────── */
+    #philosophy { background: var(--black); }
+
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .philosophy-text p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.9;
+      margin-bottom: 1.2rem;
+      font-weight: 300;
+    }
+
+    .philosophy-text p strong {
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    .manifesto {
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+      margin-top: 2rem;
+    }
+
+    .manifesto-line {
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.2;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,0.15);
+      margin-bottom: 0.4rem;
+      transition: color 0.3s, -webkit-text-stroke 0.3s;
+    }
+
+    .manifesto-line.active {
+      color: var(--white);
+      -webkit-text-stroke: 0;
+    }
+
+    .manifesto-line.red-line {
+      color: var(--red);
+      -webkit-text-stroke: 0;
+    }
+
+    /* Data column */
+    .philosophy-data {
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+      background: var(--bg2);
+    }
+
+    .data-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .data-row:last-child { border-bottom: none; }
+
+    .dr-label {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--grey-dim);
+      min-width: 140px;
+    }
+
+    .dr-bar-wrap {
+      flex: 1;
+      height: 2px;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .dr-bar {
+      height: 100%;
+      background: var(--red);
+      box-shadow: 2px 0 8px var(--red-glow);
+      width: 0;
+      transition: width 1.5s var(--ease-out);
+    }
+
+    .dr-val {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--red);
+      min-width: 50px;
+      text-align: right;
+    }
+
+    /* ─── KEN BLOCK TRIBUTE ──────────────────────────────────────────── */
+    .kb-rule {
+      max-width: 1200px;
+      margin: 0 auto;
+      height: 1px;
+      background: var(--border);
+    }
+
+    #kb-tribute {
+      background: var(--black);
+      padding-top: 4rem;
+      padding-bottom: 5rem;
+    }
+
+    .kb-panel {
+      background: #141414;
+      border-left: 2px solid var(--red);
+      padding: 2.5rem 2.5rem 2.5rem 2.5rem;
+      max-width: 680px;
+    }
+
+    .kb-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1.5rem;
+    }
+
+    .kb-body p {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.85;
+      margin-bottom: 1.1rem;
+    }
+
+    .kb-body p:last-child { margin-bottom: 0; }
+
+    .kb-sig {
+      font-family: var(--font-mono) !important;
+      font-size: 0.75rem !important;
+      color: var(--amber) !important;
+      letter-spacing: 0.1em;
+      margin-top: 1.8rem !important;
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────────────────── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      padding: 3rem 2.5rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    .footer-middle {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--grey-dim);
+    }
+
+    .footer-middle span { color: var(--grey-dim); }
+
+    .footer-right {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--grey-dim);
+    }
+
+    /* ─── KEYFRAMES ──────────────────────────────────────────────────── */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ─── REDUCED MOTION ─────────────────────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      section { padding: 5rem 1.5rem; }
+      .philosophy-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .tl-item { grid-template-columns: 60px 1fr; }
+      .bento-grid { display: flex; flex-direction: column; gap: 1px; }
+      .bento-cell { padding: 1.5rem; }
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+      .hero-content { padding: 0 1.5rem 3rem; }
+      .hero-scroll { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+      .hero-title { font-size: 3rem; }
+      .hero-meta { gap: 1rem; }
+      .stat-val { font-size: 1.4rem; }
+    }
+
+    /* ─── SCROLL REVEAL BASE ─────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav id="nav">
+    <a class="nav-logo" href="#hero">HWG</a>
+    <ul class="nav-links">
+      <li><a href="#specs">Specs</a></li>
+      <li><a href="#timeline">Mods</a></li>
+      <li><a href="#telemetry">Data</a></li>
+      <li><a href="#philosophy">About</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section id="hero">
+    <div class="hero-photo"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-edge"></div>
+    <div class="hero-scan"></div>
+
+    <div class="hero-content">
+      <p class="hero-kicker">Sutton Coldfield · UK · Daily Driver</p>
+
+      <h1 class="hero-title">
+        <span class="line1">Hooni</span>
+        <span class="line2">Wagon</span>
+      </h1>
+
+      <div class="hero-meta">
+        <div class="hero-stat">
+          <span class="stat-val">330</span>
+          <span class="stat-label">bhp</span>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <span class="stat-val">2.3L</span>
+          <span class="stat-label">EcoBoost</span>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <span class="stat-val">M330</span>
+          <span class="stat-label">Mountune</span>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <span class="stat-val">2023</span>
+          <span class="stat-label">ST Estate</span>
+        </div>
+      </div>
+
+      <p class="hero-subtitle">
+        2023 Ford Focus ST Estate<br>
+        Magnetic Grey · Manual 6-Speed · Wagner FMIC
+      </p>
+    </div>
+
+    <div class="hero-scroll">
+      <span class="scroll-label">Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+
+  <!-- ── SPEC BENTO ── -->
+  <section id="specs">
+    <div class="section-inner">
+      <p class="section-eyebrow reveal">System Parameters</p>
+      <h2 class="section-title reveal reveal-delay-1">Technical<br>Specification</h2>
+
+      <div class="bento-grid reveal reveal-delay-2">
+
+        <!-- Engine — tall left cell -->
+        <div class="bento-cell bc-engine">
+          <div class="bento-label">Powerplant</div>
+          <div class="bento-value large">2.3L<br>EcoBoost</div>
+          <div class="bento-sub">Ford 2.3 EcoBoost · Turbocharged inline-4<br>Wet-sleeve block · Direct injection</div>
+        </div>
+
+        <!-- Power output -->
+        <div class="bento-cell bc-power">
+          <div class="bento-label">Output</div>
+          <div class="bento-value">~330<span style="font-size:0.5em;color:var(--grey);font-family:var(--font-mono);font-weight:400"> bhp</span></div>
+          <div class="bento-sub">At crank · pump fuel<br>340bhp peak possible</div>
+        </div>
+
+        <!-- Tune -->
+        <div class="bento-cell bc-tune">
+          <div class="bento-label">Calibration</div>
+          <div class="bento-value" style="font-size:1.3rem">Mountune<br><span class="bento-accent">M330</span></div>
+          <div class="bento-sub">OBD flash<br>Self-adapting</div>
+        </div>
+
+        <!-- Intake -->
+        <div class="bento-cell bc-intake">
+          <div class="bento-label">Intake</div>
+          <div class="bento-value" style="font-size:1.1rem">ZeroNine<br>Carbon</div>
+          <div class="bento-sub">Full airbox delete</div>
+        </div>
+
+        <!-- Intercooler -->
+        <div class="bento-cell bc-ic">
+          <div class="bento-label">Intercooler</div>
+          <div class="bento-value" style="font-size:1.2rem">Wagner<br><span class="bento-accent">FMIC</span></div>
+          <div class="bento-sub">Full front-mount · May 2026<br>IAT meaningfully reduced</div>
+        </div>
+
+        <!-- Tyres -->
+        <div class="bento-cell bc-tyres">
+          <div class="bento-label">Contact Patch</div>
+          <div class="bento-value" style="font-size:1.1rem">Goodyear Eagle F1<br>SuperSport</div>
+          <div class="bento-sub">235/35/19 · Full set<br>Step up from Michelin PS4S</div>
+        </div>
+
+        <!-- Gearbox -->
+        <div class="bento-cell bc-gear">
+          <div class="bento-label">Transmission</div>
+          <div class="bento-value" style="font-size:1.3rem">6-Speed<br>Manual</div>
+          <div class="bento-sub">Mountune short-shift arm<br>~25% throw reduction</div>
+        </div>
+
+        <!-- Body -->
+        <div class="bento-cell bc-body">
+          <div class="bento-label">Configuration</div>
+          <div class="bento-value" style="font-size:1.3rem">Estate<br><span class="bento-accent">5DR</span></div>
+          <div class="bento-sub">Wagon · Sleeper<br>Daily driver</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TIMELINE ── -->
+  <section id="timeline">
+    <div class="section-inner">
+      <p class="section-eyebrow reveal">Modification Log</p>
+      <h2 class="section-title reveal reveal-delay-1">Build<br>History</h2>
+
+      <div class="timeline-track">
+
+        <div class="tl-item fitted">
+          <div class="tl-year">Jan 2025</div>
+          <div class="tl-content">
+            <div class="tl-header">
+              <span class="tl-name">Mountune M330 ECU Tune</span>
+              <span class="badge badge-fitted">Fitted</span>
+            </div>
+            <p class="tl-desc">First mod, straight off the drive. OBD-flash off-the-shelf map raises power from the stock 280bhp to a quoted ~330bhp with meaningful torque uplift across the rev range. Self-adapting fuelling — no dyno session required. Ford warranty-adjacent route.</p>
+          </div>
+        </div>
+
+        <div class="tl-item fitted">
+          <div class="tl-year">Early 2025</div>
+          <div class="tl-content">
+            <div class="tl-header">
+              <span class="tl-name">Mountune Short-Shift Arm</span>
+              <span class="badge badge-fitted">Fitted</span>
+            </div>
+            <p class="tl-desc">Reduces gear-lever throw by ~25%. Every ratio change feels more deliberate. One of those mods that makes a larger difference day-to-day than the spec sheet suggests.</p>
+          </div>
+        </div>
+
+        <div class="tl-item fitted">
+          <div class="tl-year">2025</div>
+          <div class="tl-content">
+            <div class="tl-header">
+              <span class="tl-name">Goodyear Eagle F1 SuperSport</span>
+              <span class="badge badge-fitted">Fitted</span>
+            </div>
+            <p class="tl-desc">Full-set fitment on the 19" ST alloys. A significant step up in front-end communication versus the stock Michelin Pilot Sport 4S. On a wet B-road the difference is immediate.</p>
+          </div>
+        </div>
+
+        <div class="tl-item fitted">
+          <div class="tl-year">Feb 2026</div>
+          <div class="tl-content">
+            <div class="tl-header">
+              <span class="tl-name">ZeroNine Carbon Intake</span>
+              <span class="badge badge-fitted">Fitted</span>
+            </div>
+            <p class="tl-desc">Full carbon fibre airbox replacement. Removes the restrictive factory air path and drops intake charge temps. Induction note under boost is more present — not intrusive, just honest about what's happening upstream of the turbo.</p>
+          </div>
+        </div>
+
+        <div class="tl-item fitted">
+          <div class="tl-year">May 2026</div>
+          <div class="tl-content">
+            <div class="tl-header">
+              <span class="tl-name">Wagner Tuning FMIC</span>
+              <span class="badge badge-fitted">Fitted</span>
+            </div>
+            <p class="tl-desc">Full front-mount intercooler, replacing the stock top-mount. Meaningful reduction in IAT under sustained load — heat soak largely eliminated. The M330 tune adapts via closed-loop fuelling. No retune required.</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-year">Next Service</div>
+          <div class="tl-content">
+            <div class="tl-header">
+              <span class="tl-name">EBC Yellowstuff Brake Pads + Fluid Change</span>
+              <span class="badge badge-planned">Planned</span>
+            </div>
+            <p class="tl-desc">Front and rear pad replacement with EBC Yellowstuff — better bite from cold and more consistent fade resistance under repeated hard stops versus OEM compounds. Brake fluid change at the same time. DIY driveway job.</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-year">TBC</div>
+          <div class="tl-content">
+            <div class="tl-header">
+              <span class="tl-name">Mountune ASMO Overrun Calibration</span>
+              <span class="badge badge-to-try">To Try</span>
+            </div>
+            <p class="tl-desc">Tune file overlay that modifies the overrun fuelling strategy — delayed fuel cut on throttle lift produces a more pronounced and extended exhaust crackle. No power change, purely a character addition. Available as an add-on OBD flash for existing M330 owners. A bit of fun.</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-year">TBC</div>
+          <div class="tl-content">
+            <div class="tl-header">
+              <span class="tl-name">Underbody Rust Protection</span>
+              <span class="badge badge-planned">Planned</span>
+            </div>
+            <p class="tl-desc">Cavity wax and underseal treatment. This is a long-term keeper — protecting the structure matters more than chasing more power. Sutton Coldfield winters are real.</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-year">TBC</div>
+          <div class="tl-content">
+            <div class="tl-header">
+              <span class="tl-name">Exhaust Refinement</span>
+              <span class="badge badge-planned">Planned</span>
+            </div>
+            <p class="tl-desc">Cat-back assessment. Not chasing noise — chasing airflow. The factory exhaust is a restriction at these power levels. Options that don't turn a daily into an antisocial neighbour problem.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TELEMETRY ── -->
+  <section id="telemetry">
+    <div class="section-inner">
+      <div class="telem-header-row">
+        <div>
+          <p class="section-eyebrow reveal">Live Readout</p>
+          <h2 class="section-title reveal reveal-delay-1" style="margin-bottom:0">Telemetry<br>Data</h2>
+        </div>
+        <div class="live-indicator reveal">
+          <div class="live-dot"></div>
+          Log Active
+        </div>
+      </div>
+
+      <!-- Row 1: CH_01–04 -->
+      <div class="telem-row telem-row-top reveal reveal-delay-2">
+
+        <div class="gauge-card green-card">
+          <div class="g-channel">CH_01 · IAT / Intercooler Outlet</div>
+          <div class="g-val g-green" data-base="34" data-variance="2" data-dp="0">34</div>
+          <div class="g-unit">°C · post-FMIC install</div>
+          <div class="g-bar-wrap"><div class="g-bar g-bar-green" data-width="28"></div></div>
+        </div>
+
+        <!-- CH_02: hero boost gauge -->
+        <div class="gauge-card boost-card" id="boost-card">
+          <div class="g-channel">CH_02 · Boost Pressure</div>
+          <div class="boost-gauge-wrap">
+            <svg id="boost-svg" viewBox="0 0 200 112" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <filter id="amber-glow">
+                  <feGaussianBlur stdDeviation="3" result="blur"/>
+                  <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+                </filter>
+                <filter id="amber-glow-strong">
+                  <feGaussianBlur stdDeviation="5" result="blur"/>
+                  <feFlood flood-color="#f0a500" flood-opacity="0.4" result="colour"/>
+                  <feComposite in="colour" in2="blur" operator="in" result="shadow"/>
+                  <feComposite in="SourceGraphic" in2="shadow" operator="over"/>
+                </filter>
+              </defs>
+
+              <!-- Track arc: full semicircle, dark -->
+              <path id="boost-track"
+                d="M 10 105 A 90 90 0 0 1 190 105"
+                fill="none"
+                stroke="rgba(255,255,255,0.06)"
+                stroke-width="6"
+                stroke-linecap="round"/>
+
+              <!-- Fill arc: animated via stroke-dashoffset -->
+              <path id="boost-fill"
+                d="M 10 105 A 90 90 0 0 1 190 105"
+                fill="none"
+                stroke="#f0a500"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-dasharray="283 283"
+                stroke-dashoffset="283"
+                filter="url(#amber-glow-strong)"/>
+
+              <!-- Tick marks (generated in JS, placeholders here) -->
+              <g id="boost-ticks"></g>
+              <g id="boost-labels"></g>
+
+              <!-- Needle -->
+              <line id="boost-needle"
+                x1="100" y1="105"
+                x2="100" y2="22"
+                stroke="rgba(255,255,255,0.7)"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                transform-origin="100 105"
+                transform="rotate(0 100 105)"/>
+
+              <!-- Centre cap -->
+              <circle cx="100" cy="105" r="5" fill="#f0a500"/>
+              <circle cx="100" cy="105" r="3" fill="#0d0d0d"/>
+
+              <!-- Numeric value -->
+              <text id="boost-num"
+                x="100" y="88"
+                text-anchor="middle"
+                font-family="'Syncopate', sans-serif"
+                font-size="22"
+                font-weight="700"
+                fill="#f0a500"
+                letter-spacing="-0.5">0.0</text>
+
+              <!-- psi label -->
+              <text x="100" y="99"
+                text-anchor="middle"
+                font-family="'Space Mono', monospace"
+                font-size="6"
+                fill="rgba(255,255,255,0.25)"
+                letter-spacing="2">PSI</text>
+            </svg>
+          </div>
+          <div class="g-unit">psi · peak logged</div>
+        </div>
+
+        <div class="gauge-card green-card">
+          <div class="g-channel">CH_03 · Coolant Temperature</div>
+          <div class="g-val g-green" data-base="89" data-variance="1" data-dp="0">89</div>
+          <div class="g-unit">°C · operating temp</div>
+          <div class="g-bar-wrap"><div class="g-bar g-bar-green" data-width="59"></div></div>
+        </div>
+
+        <div class="gauge-card">
+          <div class="g-channel">CH_04 · Ignition Timing</div>
+          <div class="g-val" style="color:var(--amber);text-shadow:0 0 30px rgba(240,165,0,0.3)" data-base="21.8" data-variance="0.6" data-dp="1">21.8</div>
+          <div class="g-unit">°BTDC · consistent across pulls</div>
+          <div class="g-secondary">No defensive retard observed · E5 fuel · fully warm</div>
+          <div class="g-bar-wrap"><div class="g-bar g-bar-amber" data-width="58"></div></div>
+        </div>
+
+      </div>
+
+      <!-- Row 2: CH_05–07 -->
+      <div class="telem-row telem-row-bottom reveal reveal-delay-3">
+
+        <div class="gauge-card green-card">
+          <div class="g-channel">CH_05 · Power Density</div>
+          <div class="g-val g-green" data-base="143" data-variance="0" data-dp="0">143</div>
+          <div class="g-unit">bhp/litre · 2.3L EcoBoost</div>
+          <div class="g-bar-wrap"><div class="g-bar g-bar-green" data-width="80"></div></div>
+        </div>
+
+        <div class="gauge-card">
+          <div class="g-channel">CH_06 · Power to Weight</div>
+          <div class="g-val" style="color:var(--amber)" data-base="212" data-variance="0" data-dp="0">212</div>
+          <div class="g-unit">bhp/tonne · ~1,560kg kerb</div>
+          <div class="g-bar-wrap"><div class="g-bar g-bar-amber" data-width="72"></div></div>
+        </div>
+
+        <div class="gauge-card">
+          <div class="g-channel">CH_07 · Est. 0–60</div>
+          <div class="g-val" style="color:var(--amber)" data-base="4.9" data-variance="0" data-dp="1">~4.9</div>
+          <div class="g-unit">seconds · community estimate, unverified</div>
+          <div class="g-bar-wrap"><div class="g-bar g-bar-amber" data-width="62"></div></div>
+        </div>
+
+      </div>
+
+      <div class="telem-note reveal">
+        <div class="note-head">// System note — post-Wagner FMIC install</div>
+        <p class="note-body">Peak IAT meaningfully reduced under sustained load — heat soak that previously caused conservative timing pull is no longer observed. M330 tune self-adapts via closed-loop fuelling strategy. No retune required. Consistent power delivery now maintained across repeated pulls where previously IAT-induced restriction was measurable. Pre-FMIC peak IAT data pending confirmation — delta figure will be added once baseline log is verified.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── PHILOSOPHY ── -->
+  <section id="philosophy">
+    <div class="section-inner">
+      <div class="philosophy-grid">
+        <div>
+          <p class="section-eyebrow reveal">The Brief</p>
+          <h2 class="section-title reveal reveal-delay-1">Built to<br>be fast</h2>
+
+          <div class="philosophy-text reveal reveal-delay-2">
+            <p>Not built to look fast. <strong>Built to be fast.</strong> The kind of car that sits in traffic next to things with body kits and costs three times as much — and is faster on the road that matters.</p>
+            <p>No stickers. No wide arches. No carbon mirror caps. The estate body carries school bags on a Tuesday and eats up the A449 on a Sunday. <strong>That's the point.</strong></p>
+            <p>Every modification serves a function. The ZeroNine intake charges cooler air. The Wagner FMIC keeps it there. The M330 tune turns all of it into usable torque — not a narrow spike, a broad, reliable swell.</p>
+          </div>
+
+          <div class="manifesto reveal reveal-delay-3">
+            <div class="manifesto-line active">No Stickers.</div>
+            <div class="manifesto-line active">No Wide Arches.</div>
+            <div class="manifesto-line red-line">Just Numbers.</div>
+          </div>
+        </div>
+
+        <div class="philosophy-data reveal reveal-delay-2">
+          <div class="bento-label" style="margin-bottom:1.5rem">// Vehicle profile · Hooniwagon</div>
+
+          <div class="data-row">
+            <span class="dr-label">Stock Power</span>
+            <div class="dr-bar-wrap"><div class="dr-bar" data-width="65"></div></div>
+            <span class="dr-val">280bhp</span>
+          </div>
+          <div class="data-row">
+            <span class="dr-label">M330 Power</span>
+            <div class="dr-bar-wrap"><div class="dr-bar" data-width="100"></div></div>
+            <span class="dr-val">330bhp</span>
+          </div>
+          <div class="data-row">
+            <span class="dr-label">Daily Miles</span>
+            <div class="dr-bar-wrap"><div class="dr-bar" data-width="75"></div></div>
+            <span class="dr-val">All year</span>
+          </div>
+          <div class="data-row">
+            <span class="dr-label">Mods Fitted</span>
+            <div class="dr-bar-wrap"><div class="dr-bar" data-width="71"></div></div>
+            <span class="dr-val">5 / 7</span>
+          </div>
+          <div class="data-row">
+            <span class="dr-label">IAT Reduction</span>
+            <div class="dr-bar-wrap"><div class="dr-bar" data-width="60"></div></div>
+            <span class="dr-val">Post-FMIC</span>
+          </div>
+          <div class="data-row">
+            <span class="dr-label">Stance</span>
+            <div class="dr-bar-wrap"><div class="dr-bar" data-width="100"></div></div>
+            <span class="dr-val">Sleeper</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── KEN BLOCK TRIBUTE ── -->
+  <div class="kb-rule"></div>
+  <section id="kb-tribute">
+    <div class="section-inner">
+      <div class="kb-panel">
+        <p class="kb-eyebrow">// Built in his spirit</p>
+        <div class="kb-body">
+          <p>Ken Block understood something most performance car builders miss — that the most honest performance machine is the one you didn't see coming. Not a supercar. Not a track toy. A wagon. Something you'd load the boot with on a Saturday morning and then embarrass something twice its price on the way home.</p>
+          <p>The Hooniwagon exists in that spirit. A 2023 Focus ST Estate — practical, unassuming, and quietly serious. 330bhp through a manual gearbox, in a car with roof rails.</p>
+          <p>This build is a tribute to that philosophy.</p>
+          <p class="kb-sig">KB · 1967–2023</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Hooniwagon</div>
+      <div class="footer-middle">
+        <span>Sutton Coldfield</span>
+        <span>·</span>
+        <span>Built not bought</span>
+        <span>·</span>
+        <span>2023 –</span>
+      </div>
+      <div class="footer-right">M330 · FMIC · Wagner · ZeroNine</div>
+    </div>
+  </footer>
+
+  <script>
+    // ── Nav scroll class
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // ── Intersection Observer: generic reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          revealObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => revealObs.observe(el));
+
+    // ── Timeline items
+    const tlItems = document.querySelectorAll('.tl-item');
+    const tlObs = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 60);
+          tlObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    tlItems.forEach(el => tlObs.observe(el));
+
+    // ── Gauge bars animate on scroll
+    const bars = document.querySelectorAll('.g-bar, .dr-bar');
+    const barObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.width = e.target.dataset.width + '%';
+          barObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    bars.forEach(b => barObs.observe(b));
+
+    // ── Telemetry value flicker (skip static-variance=0 cards and boost card)
+    const gVals = document.querySelectorAll('.g-val[data-base][data-variance]');
+    setInterval(() => {
+      gVals.forEach(el => {
+        const variance = parseFloat(el.dataset.variance);
+        if (variance === 0) return;
+        const base = parseFloat(el.dataset.base);
+        const dp   = parseInt(el.dataset.dp);
+        el.textContent = (base + (Math.random() - 0.5) * variance).toFixed(dp);
+      });
+    }, 2600);
+
+    // ── Nav active link
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const navActiveObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navLinks.forEach(a => {
+            a.style.color = a.getAttribute('href') === '#' + e.target.id ? '#fff' : '';
+          });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(s => navActiveObs.observe(s));
+
+    // ── Subtle parallax on hero photo (mouse move)
+    const heroPhoto = document.querySelector('.hero-photo');
+    document.addEventListener('mousemove', (e) => {
+      if (window.scrollY > window.innerHeight) return;
+      const x = (e.clientX / window.innerWidth - 0.5) * 12;
+      const y = (e.clientY / window.innerHeight - 0.5) * 6;
+      heroPhoto.style.transform = `scale(1.05) translate(${x}px, ${y}px)`;
+    }, { passive: true });
+
+    // ── Boost gauge ────────────────────────────────────────────────────
+    (function () {
+      const TARGET     = 21.6;   // psi
+      const MAX_PSI    = 25;
+      const CX = 100, CY = 105, R = 90;
+      const ARC_LEN    = Math.PI * R;          // semicircle = π·r ≈ 282.7
+      const TICKS      = [0, 5, 10, 15, 20, 25];
+
+      // Angle (math convention): 180° = 0 psi (left), 0° = 25 psi (right)
+      function psiToAngle(psi) {
+        return 180 - (psi / MAX_PSI) * 180;  // degrees, math convention
+      }
+
+      // SVG screen coords from math angle
+      function polarToXY(angleDeg, radius) {
+        const rad = angleDeg * Math.PI / 180;
+        return {
+          x: CX + radius * Math.cos(rad),
+          y: CY - radius * Math.sin(rad)   // y flipped for SVG
+        };
+      }
+
+      // Build tick marks and labels
+      const ticksG  = document.getElementById('boost-ticks');
+      const labelsG = document.getElementById('boost-labels');
+
+      TICKS.forEach(psi => {
+        const angle = psiToAngle(psi);
+        const outer = polarToXY(angle, R - 1);
+        const inner = polarToXY(angle, R - 11);
+        const label = polarToXY(angle, R - 22);
+
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', outer.x.toFixed(1));
+        line.setAttribute('y1', outer.y.toFixed(1));
+        line.setAttribute('x2', inner.x.toFixed(1));
+        line.setAttribute('y2', inner.y.toFixed(1));
+        line.setAttribute('stroke', psi >= 20 ? 'rgba(200,16,46,0.5)' : 'rgba(255,255,255,0.2)');
+        line.setAttribute('stroke-width', '1.5');
+        line.setAttribute('stroke-linecap', 'round');
+        ticksG.appendChild(line);
+
+        const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        text.setAttribute('x', label.x.toFixed(1));
+        text.setAttribute('y', (label.y + 2).toFixed(1));
+        text.setAttribute('text-anchor', 'middle');
+        text.setAttribute('dominant-baseline', 'middle');
+        text.setAttribute('font-family', "'Space Mono', monospace");
+        text.setAttribute('font-size', '6');
+        text.setAttribute('fill', psi >= 20 ? 'rgba(200,16,46,0.6)' : 'rgba(255,255,255,0.2)');
+        text.textContent = psi;
+        labelsG.appendChild(text);
+      });
+
+      // Spring animation function
+      // Returns a cancel handle
+      function springAnimate(onUpdate, onDone) {
+        const stiffness = 0.055;
+        const damping   = 0.68;   // < 1 → underdamped → overshoot
+        let current  = 0;
+        let velocity = 0;
+        let raf;
+
+        function step() {
+          const force = (TARGET - current) * stiffness;
+          velocity = velocity * damping + force;
+          current += velocity;
+
+          onUpdate(current);
+
+          const settled = Math.abs(TARGET - current) < 0.008 && Math.abs(velocity) < 0.008;
+          if (settled) { onUpdate(TARGET); if (onDone) onDone(); return; }
+          raf = requestAnimationFrame(step);
+        }
+
+        raf = requestAnimationFrame(step);
+        return () => cancelAnimationFrame(raf);
+      }
+
+      const fillEl   = document.getElementById('boost-fill');
+      const needleEl = document.getElementById('boost-needle');
+      const numEl    = document.getElementById('boost-num');
+      let cancelAnim = null;
+
+      function resetGauge() {
+        fillEl.setAttribute('stroke-dashoffset', ARC_LEN.toFixed(2));
+        needleEl.setAttribute('transform', `rotate(${-(180 - psiToAngle(0))} ${CX} ${CY})`);
+        numEl.textContent = '0.0';
+      }
+
+      function runGauge() {
+        if (cancelAnim) cancelAnim();
+        resetGauge();
+
+        cancelAnim = springAnimate((val) => {
+          // Arc fill: dashoffset shrinks as value rises
+          const filled = (val / MAX_PSI) * ARC_LEN;
+          fillEl.setAttribute('stroke-dashoffset', (ARC_LEN - filled).toFixed(2));
+
+          // Needle: rotates from -90° (left) to +90° (right) in SVG space
+          // At 0 psi → needle points left (angle 180° math = rotate -90 from SVG up)
+          // At 25 psi → needle points right (rotate +90)
+          const svgRot = ((val / MAX_PSI) * 180) - 90;  // -90 … +90
+          needleEl.setAttribute('transform', `rotate(${svgRot.toFixed(2)} ${CX} ${CY})`);
+
+          // Numeric readout — clamp to 0 for display
+          numEl.textContent = Math.max(0, val).toFixed(1);
+        });
+      }
+
+      // Trigger on scroll into view, re-triggerable
+      const boostCard = document.getElementById('boost-card');
+      resetGauge();
+
+      const boostObs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) runGauge();
+        });
+      }, { threshold: 0.5 });
+
+      boostObs.observe(boostCard);
+    })();
+  </script>
+</body>
+</html>
